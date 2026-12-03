@@ -6,6 +6,7 @@ const Hero = () => {
       className={
         "min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
       }
+      id={"hero"}
     >
       <div className={"absolute inset-0 animated-gradient opacity-20"}></div>
       <div

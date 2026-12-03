@@ -101,7 +101,13 @@
   background-color: #ffffff;
   color: #1e293b;
 }
+.light h2 {
+  color: rgba(255, 255, 255, 0.9);
+}
 
+.light #features h2 {
+  color: black;
+}
 .light .glass {
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(0, 0, 0, 0.1);
@@ -109,6 +115,10 @@
 
 .light .text-secondary {
   color: #64748b;
+}
+
+.light #hero p {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* Pricing карточки */
