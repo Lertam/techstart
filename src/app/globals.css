@@ -110,3 +110,31 @@
 .light .text-secondary {
   color: #64748b;
 }
+
+/* Pricing карточки */
+.pricing-card {
+  transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: scale(1.05);
+}
+
+.pricing-popular {
+  border: 2px solid #6366f1;
+  position: relative;
+}
+
+.pricing-popular::before {
+  content: "Популярный";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #6366f1;
+  color: white;
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
