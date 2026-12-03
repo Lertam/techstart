@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechStart
 
-## Getting Started
+**Описание:**
+Современный лендинг для технологического стартапа с анимациями, темной темой и формой захвата лидов.
 
-First, run the development server:
+**Функционал:**
+- Hero section с градиентным фоном и анимацией текста
+- Блок "Features" с 6 карточками (иконки + описание)
+- Pricing таблица (3 тарифа)
+- Секция "Команда" с фото
+- Форма обратной связи (отправка на email через Resend)
+- Переключатель темной/светлой темы
+- Полная адаптивность
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Технологии:**
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- FontAwesome icons
+- Resend (отправка email), MailoPost
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Запуск
+1. Установить в `.env` необходимые переменные. Пример - `.env.example`
+2. Установить зависимости:
+    ```
+    bun install
+    ```
+3. Сборка и запуск:
+    ```
+    bun run build
+    bun run start
+    ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Настройка отправки писем
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Через Resend
 
-## Learn More
+*Из-за законодательных ограничений сервис может не работать в некоторых стран.*
 
-To learn more about Next.js, take a look at the following resources:
+1. Добавьте в `.env` переменную `RESEND_API_KEY`
+2. Убедитесь, что вызывается нужная функция `sendEmailResend` в `src/lib/contact.ts:29`, а также её корректный импорт.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Через Mailo
+[Mailo](https://mailopost.ru/)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Установите в `.env` переменные `MAILO_API_KEY` и `MAILO_FROM_EMAIL`.
+    
+    **API key можно найти в "Автоматизация - API и SMTP - Параметры подключения API и SMTP". Там же он и активируется перед использованием.*
 
-## Deploy on Vercel
+    **ВАЖНО: для корректного отправления `MAILO_FROM_EMAIL` должен быть [подтвержден](https://lk.mailopost.ru/mailer/settings/from_emails) в личном кабинете.*
+2. Убедитесь, что вызывается нужная функция `sendEmailMailo` в `src/lib/contact.ts:29`, а также её корректный импорт.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Деплой на vercel
+1. Создайте проект и скопируйте репозиторий.
+2. Установить переменные окружения. Пример - в `.env.example`
+3. Запустите сборку или redeploy
